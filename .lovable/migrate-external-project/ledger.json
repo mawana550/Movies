@@ -1,0 +1,48 @@
+{
+  "source": "https://github.com/Fresh-Teacher/class-compass-library",
+  "revision": "be7064e",
+  "capabilities": [
+    {
+      "capability": "Application code and catalogs",
+      "source": "class-compass-library",
+      "outcome": "import",
+      "status": "in_progress",
+      "next_action": "Import changed app files"
+    },
+    {
+      "capability": "Live TV and radio streams",
+      "source": "class-compass-library",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Test browsing and playback states; availability belongs to broadcasters"
+    },
+    {
+      "capability": "Floating music and video playback",
+      "source": "class-compass-library",
+      "outcome": "import",
+      "status": "in_progress",
+      "next_action": "Test dock and cross-section navigation"
+    },
+    {
+      "capability": "GitHub Pages publishing",
+      "source": "class-compass-library",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Merge entry paths and verify publishing regression tests"
+    },
+    {
+      "capability": "Database and authentication",
+      "source": "class-compass-library",
+      "outcome": "not_detected",
+      "status": "not_applicable",
+      "next_action": "None: bundled catalogs and public streams"
+    },
+    {
+      "capability": "Cutover",
+      "source": "class-compass-library",
+      "outcome": "manual",
+      "status": "pending",
+      "next_action": "Sync review PR, merge, then deploy GitHub Pages"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+/*
+ * FreshFlix on laptops, desktops and smart TVs.
+ * The phone layout is untouched below 1024px. Everything here is scoped to
+ * html[data-app="freshflix"] so the Library and Radio sections are not affected.
+ */
+
+/* ---- Laptop / desktop (1024px and up): fill the width with real grids ---- */
+@media (min-width: 1024px) {
+  html[data-app="freshflix"] main .grid.grid-cols-2.gap-y-6:not([class*="auto-fill"]) {
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    column-gap: 1.25rem;
+  }
+  html[data-app="freshflix"] .landscape-card { width: 12rem; }
+  html[data-app="freshflix"] .landscape-row,
+  html[data-app="freshflix"] main .no-scrollbar { gap: 1.25rem; }
+  html[data-app="freshflix"] main .max-w-6xl { max-width: 80rem; }
+  html[data-app="freshflix"] .live-tv-page { max-width: 96rem; }
+}
+
+/* ---- Large laptops / desktop monitors (1280px and up) ---- */
+@media (min-width: 1280px) {
+  html[data-app="freshflix"] { font-size: 17px; }
+  html[data-app="freshflix"] main .max-w-6xl { max-width: 88rem; }
+}
+
+/*
+ * ---- Smart TVs and big monitors (1600px and up) ----
+ * Tailwind sizes everything in rem, so scaling the root font size scales text,
+ * posters, buttons, rows and the video player together. 1920px wide gives 20px
+ * (125%), a 4K TV that reports 3840px gives 40px (250%), so the screen always
+ * looks like the same layout, just bigger, instead of stretching.
+ */
+@media (min-width: 1600px) {
+  html[data-app="freshflix"] { font-size: max(16px, calc(100vw / 96)); }
+  /* Keep content off the extreme edges: many TVs crop (overscan) the border. */
+  html[data-app="freshflix"] main { padding-inline: 1.5vw; }
+  html[data-app="freshflix"] header nav { padding-inline: calc(1.5vw + 1.25rem); }
+  html[data-app="freshflix"] main .max-w-6xl { max-width: 92rem; }
+  html[data-app="freshflix"] main .grid.grid-cols-2.gap-y-6:not([class*="auto-fill"]) {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+}
+
+/* ---- Remote control / keyboard navigation: a clearly visible focus ---- */
+@media (min-width: 1024px) {
+  html[data-app="freshflix"] a:focus-visible,
+  html[data-app="freshflix"] button:focus-visible,
+  html[data-app="freshflix"] input:focus-visible,
+  html[data-app="freshflix"] [role="button"]:focus-visible {
+    outline: 3px solid var(--freshflix-brand);
+    outline-offset: 3px;
+    border-radius: .5rem;
+  }
+  html[data-app="freshflix"] a.group:focus-visible .poster-frame,
+  html[data-app="freshflix"] a:focus-visible .poster-frame {
+    transform: scale(1.06);
+    outline: 3px solid var(--freshflix-brand);
+    transition: transform .15s ease;
+  }
+  html[data-app="freshflix"] a.group:hover .poster-frame { transform: scale(1.03); transition: transform .15s ease; }
+}
